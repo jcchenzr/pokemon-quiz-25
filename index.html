@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>寶可夢訓練家趣味測驗 25 題</title>
+  <style>
+    :root{
+      --bg:#eef7ff;
+      --card:#ffffffee;
+      --text:#23344f;
+      --muted:#697a96;
+      --line:#d7e5f5;
+      --blue:#5fa8ff;
+      --blue2:#8ec5ff;
+      --yellow:#ffd84d;
+      --red:#ff6b6b;
+      --green:#3cc97a;
+      --shadow:0 16px 36px rgba(58,108,173,.15);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Segoe UI","Noto Sans TC",system-ui,sans-serif;background:linear-gradient(180deg,#f7fbff,#eef7ff 40%,#fffdf2);color:var(--text);line-height:1.7}
+    .wrap{max-width:980px;margin:0 auto;padding:14px 10px 60px}
+    .hero{background:linear-gradient(180deg,#fff,#f6fbff);border:2px solid #dbe9f8;border-radius:28px;padding:18px 16px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+    .hero::before{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#fff 0 38%,#111 39% 41%,#ff6b6b 42% 62%,#111 63% 65%,#fff 66% 100%);opacity:.12}
+    .ballbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}.ball{width:18px;height:18px;border-radius:50%;background:linear-gradient(180deg,#ff8585 0 48%,#111 49% 54%,#fff 55% 100%);border:1px solid rgba(0,0,0,.08)}
+    h1{margin:0 0 8px;font-size:clamp(28px,7vw,42px);line-height:1.1}
+    .sub{font-size:14px;color:var(--muted)}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700}
+    .tools{display:grid;grid-template-columns:1fr auto auto;gap:10px;margin:16px 0}.search,.btn{border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:12px 14px;font-size:15px}.btn{cursor:pointer;font-weight:900}
+    .btn-primary{background:linear-gradient(180deg,var(--yellow),#ffcc1a);border-color:#f2c938}.btn-blue{background:linear-gradient(180deg,#dff0ff,#f7fbff)}
+    .result{display:none;margin:0 0 16px;background:#fff;border:2px solid #dceaf9;border-radius:22px;padding:16px;box-shadow:var(--shadow)} .result.show{display:block}.big{font-size:32px;font-weight:900;color:var(--red)}.small{color:var(--muted)}
+    .stats{font-size:14px;color:var(--muted);margin:8px 2px 14px}
+    .card{background:var(--card);border:2px solid #dceaf9;border-radius:24px;padding:18px 14px;margin-bottom:14px;box-shadow:var(--shadow)}
+    .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.qid{font-weight:900;color:var(--red)}.tag{font-size:12px;padding:6px 10px;border-radius:999px;background:#fff2a9;border:1px solid #f1d76a;font-weight:800}
+    h3{margin:8px 0 10px;font-size:18px;line-height:1.45}
+    .choices{display:grid;gap:8px;margin-top:10px}
+    .choice{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid #dfe9f7;border-radius:18px;padding:10px 12px;transition:.15s ease}
+    .choice:hover{transform:translateY(-1px)}
+    .choice.correct{border-color:#9de0bc;background:#f3fff8}.choice.wrong{border-color:#ffc1ca;background:#fff5f6}.choice.dim{opacity:.72}
+    .choice input{margin-top:5px;transform:scale(1.1)}
+    .badge-inline{display:inline-block;margin-left:8px;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:900}.badge-ok{background:#e9fff3;color:#16985c}.badge-bad{background:#fff0f4;color:#df4868}
+    details{margin-top:14px} summary{list-style:none;cursor:pointer;display:inline-block;background:linear-gradient(180deg,#e9f4ff,#fff);border:1.5px solid #cddff6;border-radius:999px;padding:10px 14px;font-weight:900} summary::-webkit-details-marker{display:none}
+    .answer{margin-top:12px;padding:14px;border-radius:18px;background:#fff;border:1.5px dashed #cfe1f7}.answer strong{color:#2f6fd6}
+    .foot{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
+    .empty{text-align:center;color:var(--muted);padding:28px}
+    @media (max-width:720px){.tools{grid-template-columns:1fr 1fr}.search{grid-column:1/-1}.hero{padding:16px 12px}.card{padding:16px 12px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="ballbar"><span class="ball"></span><span class="ball"></span><span class="ball"></span></div>
+    <h1>寶可夢訓練家趣味測驗 ⚡</h1>
+    <div class="sub">25 題互動版：寶可夢風 UI、手機優化、即時判斷、解析自動展開、答對答錯不同音效。</div>
+    <div class="chips">
+      <span class="chip">25 題</span>
+      <span class="chip">Poké Ball 風格</span>
+      <span class="chip">即時判斷</span>
+      <span class="chip">答案位置打散</span>
+    </div>
+  </section>
+
+  <section class="tools">
+    <input id="search" class="search" type="search" placeholder="搜尋關鍵字，例如：皮卡丘、伊布、火箭隊、御三家、神獸" />
+    <button id="submitQuiz" class="btn btn-primary">送出計分</button>
+    <button id="resetQuiz" class="btn btn-blue">重新作答</button>
+  </section>
+
+  <div id="result" class="result"></div>
+  <div id="stats" class="stats"></div>
+  <div id="list"></div>
+  <div class="foot">這是粉絲向趣味站，不是正式聯盟考核。可愛第一，玩得開心最重要 ✨</div>
+</div>
+<script>
+const questions=[
+{id:1,tag:'門面角色',q:'哪一隻寶可夢最常被視為系列招牌門面？',c:['伊布','皮卡丘','可達鴨','喵喵'],a:'B',e:'皮卡丘幾乎等於整個品牌的代表。'},
+{id:2,tag:'屬性常識',q:'水屬性通常對哪一種屬性有利？',c:['火屬性','電屬性','草屬性','超能力'],a:'A',e:'經典相剋：水剋火。'},
+{id:3,tag:'動畫旅伴',q:'下列誰不是小智常見的旅伴？',c:['小剛','小霞','武藏','瑟蕾娜'],a:'C',e:'武藏是火箭隊組員，不是旅伴。'},
+{id:4,tag:'反派組織',q:'動畫裡最常高調登場、還有固定台詞的反派組織是？',c:['火箭隊','銀河隊','等離子隊','熔岩隊'],a:'A',e:'火箭隊三人組辨識度超高。'},
+{id:5,tag:'伊布家族',q:'下列哪一隻是伊布的進化型？',c:['九尾','雷丘','水伊布','卡咪龜'],a:'C',e:'伊布進化型很多，水伊布是其中之一。'},
+{id:6,tag:'角色梗',q:'可達鴨最常被聯想到的特色是？',c:['頭痛時會爆發力量','瘋狂唱歌','一直睡覺','超會游泳'],a:'A',e:'可達鴨的頭痛爆發梗超經典。'},
+{id:7,tag:'開局寶可夢',q:'草／火／水三選一的起始寶可夢俗稱？',c:['神獸組','道館組','御三家','化石隊'],a:'C',e:'御三家是大家最熟悉的稱呼。'},
+{id:8,tag:'傳說寶可夢',q:'下列哪一隻通常會被歸到傳說或神獸級別？',c:['小拉達','綠毛蟲','烈空坐','喇叭芽'],a:'C',e:'烈空坐是高人氣傳說寶可夢。'},
+{id:9,tag:'動畫名場面',q:'胖丁在動畫中的經典橋段通常是？',c:['唱歌讓大家睡著後畫臉','偷吃樹果','瘋狂挖洞','煮咖哩'],a:'A',e:'胖丁拿筆畫臉超經典。'},
+{id:10,tag:'對戰常識',q:'電屬性招式通常對哪種屬性特別有效？',c:['草屬性','飛行屬性','地面屬性','岩石屬性'],a:'B',e:'電打飛行常很痛，但地面免疫電。'},
+{id:11,tag:'世界觀',q:'訓練家旅行時常以挑戰什麼作為重要目標？',c:['研究所','道館','便利商店','港口'],a:'B',e:'道館挑戰是系列核心流程之一。'},
+{id:12,tag:'角色組合',q:'火箭隊經典三人組通常是誰？',c:['武藏、小次郎、喵喵','小智、小霞、喵喵','大木博士、小建、皮卡丘','丹帝、奇巴納、喵喵'],a:'A',e:'這組合幾乎人人都認得。'},
+{id:13,tag:'人氣印象',q:'哪隻寶可夢常被視為呆萌代表之一？',c:['綠毛蟲','卡比獸','鯉魚王','鐵甲蛹'],a:'B',e:'卡比獸的呆萌形象非常穩。'},
+{id:14,tag:'經典台詞',q:'「就決定是你了！」最容易聯想到什麼？',c:['棒球換投','寶可夢出戰','結婚告白','抽獎結果'],a:'B',e:'這句根本就是系列文化 DNA。'},
+{id:15,tag:'人氣原因',q:'伊布人氣高的一大原因，不包含哪一點？',c:['外型可愛','進化分支多','常被當鋼屬性代表','周邊很多'],a:'C',e:'伊布不是鋼屬性代表，魅力在可愛與多變。'},
+{id:16,tag:'初代記憶',q:'初代非常經典、常被記得的傳說鳥之一是？',c:['比比鳥','急凍鳥','大王燕','姆克鷹'],a:'B',e:'三神鳥是很多老玩家共同回憶。'},
+{id:17,tag:'屬性相剋',q:'草屬性通常比較怕哪一種屬性？',c:['火屬性','水屬性','地面屬性','妖精屬性'],a:'A',e:'草怕火是基本題。'},
+{id:18,tag:'博士角色',q:'大木博士這類角色通常負責什麼？',c:['反派首領','研究寶可夢並指引新手訓練家','聯盟裁判','道館館主'],a:'B',e:'博士角色常是冒險起點。'},
+{id:19,tag:'反差梗',q:'鯉魚王最常被開玩笑的點是？',c:['看起來弱但進化後會變猛','是火屬性','跑得超快','招式超華麗'],a:'A',e:'鯉魚王→暴鯉龍是經典反差。'},
+{id:20,tag:'系列魅力',q:'寶可夢系列長年受歡迎，不太可能是因為哪一點？',c:['收集與培育成就感','角色與世界觀魅力','只能靠課金才能玩','每代都有新寶可夢'],a:'C',e:'核心魅力不是課金，而是冒險與收集。'},
+{id:21,tag:'屬性辨識',q:'下列哪隻最常讓人直接聯想到火屬性氣質？',c:['噴火龍','傑尼龜','妙蛙種子','乘龍'],a:'A',e:'噴火龍就是火系人氣王之一。'},
+{id:22,tag:'御三家記憶',q:'如果有人提到「妙蛙種子、傑尼龜、小火龍」，最可能在講什麼？',c:['傳說神獸','初代御三家','火箭隊寵物','化石寶可夢'],a:'B',e:'這三隻就是初代御三家。'},
+{id:23,tag:'屬性免疫',q:'面對電屬性招式時，哪種屬性最常被記得有免疫特性？',c:['飛行','地面','草','水'],a:'B',e:'地面免疫電，是對戰常識之一。'},
+{id:24,tag:'人氣角色',q:'喵喵在火箭隊中最特別、最常被記住的一點是？',c:['牠會說人話','牠是神獸','牠能 mega 進化','牠是館主寶可夢'],a:'A',e:'會說人話的喵喵超有辨識度。'},
+{id:25,tag:'遊戲核心',q:'最能代表寶可夢系列核心樂趣的說法是？',c:['只拼畫質','到處收集、培育、對戰與冒險','純劇情互動小說','只看動畫不碰角色'],a:'B',e:'收集、培育、對戰、旅行就是系列核心。'}
+];
+const list=document.getElementById('list');
+const stats=document.getElementById('stats');
+const result=document.getElementById('result');
+let query='';
+function level(score){ if(score<=8) return '新人訓練家 🌱'; if(score<=16) return '道館挑戰者 ⚔️'; if(score<=22) return '準天王訓練家 ✨'; return '寶可夢大師等級 👑'; }
+function playTone(type='ok'){
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = ctx.currentTime;
+    const notes = type==='ok' ? [783.99,1046.5] : [329.63,220];
+    notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type==='ok' ? 'sine' : 'triangle';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, now + idx*0.12);
+      gain.gain.exponentialRampToValueAtTime(0.16, now + idx*0.12 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + idx*0.12 + 0.18);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now + idx*0.12);
+      osc.stop(now + idx*0.12 + 0.2);
+    });
+  } catch(e) {}
+}
+function render(){
+  const arr=questions.filter(x=>`${x.tag} ${x.q} ${x.c.join(' ')} ${x.e}`.toLowerCase().includes(query.toLowerCase()));
+  stats.textContent=`目前顯示 ${arr.length} / ${questions.length} 題`;
+  list.innerHTML=arr.length?'':'<div class="empty">沒有找到對應題目，試試別的寶可夢關鍵字吧！</div>';
+  arr.forEach(x=>{
+    const el=document.createElement('article');
+    el.className='card';
+    el.innerHTML=`<div class="meta"><span class="qid">Q${x.id}</span><span class="tag">${x.tag}</span></div><h3>${x.q}</h3><div class="choices">${x.c.map((i,idx)=>`<label class="choice" data-q="${x.id}" data-choice="${String.fromCharCode(65+idx)}"><input type="radio" name="q${x.id}" value="${String.fromCharCode(65+idx)}"> <span><strong>${String.fromCharCode(65+idx)}.</strong> ${i}</span></label>`).join('')}</div><details id="detail-${x.id}"><summary>展開解答</summary><div class="answer"><strong>答案：${x.a}</strong><br><br>${x.e}</div></details>`;
+    list.appendChild(el);
+  });
+  bindImmediateFeedback();
+}
+function updateScoreCard(){
+  let score=0, answered=0;
+  questions.forEach(q=>{
+    const picked=document.querySelector(`input[name="q${q.id}"]:checked`);
+    if(picked){ answered++; if(picked.value===q.a) score++; }
+  });
+  result.classList.add('show');
+  result.innerHTML=`<div class="big">${score} / ${questions.length}</div><div class="small">已作答 ${answered} 題・目前等級：${level(score)}</div>`;
+}
+function markQuestion(qid, pickedValue){
+  const q = questions.find(x => x.id === qid);
+  const choices = document.querySelectorAll(`.choice[data-q="${qid}"]`);
+  let gotRight=false;
+  choices.forEach(el => {
+    el.classList.remove('correct','wrong','dim');
+    const badge = el.querySelector('.badge-inline');
+    if (badge) badge.remove();
+  });
+  choices.forEach(el => {
+    const val = el.dataset.choice;
+    if (val === q.a) {
+      el.classList.add('correct');
+      if (pickedValue === q.a) {
+        gotRight = true;
+        const ok = document.createElement('span');
+        ok.className = 'badge-inline badge-ok';
+        ok.textContent = '答對';
+        el.querySelector('span').appendChild(ok);
+      }
+    } else if (val === pickedValue) {
+      el.classList.add('wrong');
+      const bad = document.createElement('span');
+      bad.className = 'badge-inline badge-bad';
+      bad.textContent = '答錯';
+      el.querySelector('span').appendChild(bad);
+    } else {
+      el.classList.add('dim');
+    }
+  });
+  const detail=document.getElementById(`detail-${qid}`);
+  if(detail) detail.open=true;
+  playTone(gotRight ? 'ok' : 'bad');
+}
+function bindImmediateFeedback(){
+  document.querySelectorAll('.choice input').forEach(input => {
+    input.addEventListener('change', e => {
+      const qid = Number(e.target.name.replace('q',''));
+      markQuestion(qid, e.target.value);
+      updateScoreCard();
+    });
+  });
+}
+function scoreQuiz(){
+  let score=0;
+  questions.forEach(q=>{
+    const picked=document.querySelector(`input[name="q${q.id}"]:checked`);
+    if(picked && picked.value===q.a) score++;
+  });
+  result.classList.add('show');
+  result.innerHTML=`<div class="big">${score} / ${questions.length}</div><div class="small">總評：${level(score)}</div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function resetQuiz(){
+  document.querySelectorAll('input[type="radio"]').forEach(i=>i.checked=false);
+  document.querySelectorAll('.choice').forEach(el=>{
+    el.classList.remove('correct','wrong','dim');
+    const badge = el.querySelector('.badge-inline');
+    if (badge) badge.remove();
+  });
+  document.querySelectorAll('details').forEach(d=>d.open=false);
+  result.classList.remove('show'); result.innerHTML='';
+}
+document.getElementById('search').addEventListener('input',e=>{query=e.target.value.trim(); render();});
+document.getElementById('submitQuiz').onclick=scoreQuiz;
+document.getElementById('resetQuiz').onclick=resetQuiz;
+render();
+</script>
+</body>
+</html>
